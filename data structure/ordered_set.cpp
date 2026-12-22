@@ -5,6 +5,31 @@ template<class T,class Cmp=std::less<T>>
 using Oset=tree<T,null_type,Cmp,rb_tree_tag,tree_order_statistics_node_update>;
 template<class T,class Cmp=std::less_equal<T>>
 using OMset=tree<T,null_type,Cmp,rb_tree_tag,tree_order_statistics_node_update>;
+mt19937_64 rng(chrono::high_resolution_clock::now().time_since_epoch().count());
+int randint(int a,int b){
+    return uniform_int_distribution<int>(a,b)(rng);
+}
+double randdbl(double a,double b){
+    return uniform_real_distribution<double>(a,b)(rng);
+}
+template<class T>
+void randshuf(vector<T>& v){
+    shuffle(v.begin(),v.end(),rng);
+}
+struct custom_hash{
+    static uint64_t splitmix64(uint64_t x){
+        x+=0x9e3779b97f4a7c15;
+        x=(x^(x>>30))*0xbf58476d1ce4e5b9;
+        x=(x^(x>>27))*0x94d049bb133111eb;
+        return x^(x>>31);
+    }
+    size_t operator()(uint64_t x) const {
+        static const uint64_t FIXED_RANDOM=chrono::steady_clock::now().time_since_epoch().count();
+        return splitmix64(x+FIXED_RANDOM);
+    }
+};
+template<typename T,typename U>
+using Umap=unordered_map<T,U,custom_hash>;
 // use coordinate compression and have to know all the possible value's
 // use id's instead of actual value
 // have to import fenwick too
