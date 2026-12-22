@@ -1,3 +1,10 @@
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+using namespace __gnu_pbds;
+template<class T,class Cmp=std::less<T>>
+using Oset=tree<T,null_type,Cmp,rb_tree_tag,tree_order_statistics_node_update>;
+template<class T,class Cmp=std::less_equal<T>>
+using OMset=tree<T,null_type,Cmp,rb_tree_tag,tree_order_statistics_node_update>;
 // use coordinate compression and have to know all the possible value's
 // use id's instead of actual value
 // have to import fenwick too
